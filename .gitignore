@@ -1,0 +1,20 @@
+# Datos generados y lago: se regeneran con el generador (semilla fija)
+datos/
+lago/
+
+# Credenciales: nunca al repositorio
+.env
+.env.*
+*.pem
+credenciales*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
