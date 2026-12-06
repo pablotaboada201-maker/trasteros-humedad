@@ -15,6 +15,8 @@ Grupo 4: Alberto Diz Barros · Lucas Fernández-Alvariño González · María Go
 python prototipo.py
 ```
 
+En Windows, si `python` no se reconoce o abre otro Python sin DuckDB, se usa `py`: `py -m pip install -r requirements.txt` y `py prototipo.py`.
+
 Borra `lago/`, genera los datos con semilla fija (`datos/`), monta bronze → silver → gold con DuckDB y responde a las cinco preguntas. Procesa unas 720 000 filas y escribe cada respuesta con su tiempo.
 
 
@@ -64,5 +66,5 @@ etapas/gold.py                        gold: una tabla por pregunta (P2-P5) y la 
 etapas/preguntas.py                   las cinco preguntas (P1-P5)
 sql/                                  DDL y consultas de PostgreSQL (Neon)
 mongo/                                validador, pipelines e índice de MongoDB (Atlas)
-docs/                                 diagrama de la arquitectura
+docs/                                 diagramas: arquitectura (diagrama.py), E-R de Chen y modelo lógico (.dot de Graphviz)
 ```
