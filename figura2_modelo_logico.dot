@@ -1,0 +1,55 @@
+// Figura 2 · Modelo lógico relacional (tablas del DDL). Generar: dot -Tpng figura2_modelo_logico.dot -o figura2_modelo_logico.png
+digraph logico {
+  graph [rankdir=LR, fontname="Helvetica", dpi=200, nodesep=0.35, ranksep=0.9, pad=0.2];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [arrowhead=crow, arrowtail=tee, dir=both, color="#555555"];
+
+  tipo_unidad [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>tipo_unidad</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>tipo_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT">nombre (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT">m2</TD></TR><TR><TD ALIGN="LEFT">precio_base</TD></TR></TABLE>>];
+  unidad [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>unidad</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>unidad_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk">tipo_id (FK)</TD></TR><TR><TD ALIGN="LEFT">planta</TD></TR><TR><TD ALIGN="LEFT">pasillo</TD></TR><TR><TD ALIGN="LEFT">fecha_alta</TD></TR></TABLE>>];
+  cliente [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>cliente</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>cliente_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT">tipo_cliente</TD></TR><TR><TD ALIGN="LEFT">nombre</TD></TR><TR><TD ALIGN="LEFT">email (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT">fecha_alta</TD></TR></TABLE>>];
+  reserva [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>reserva</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>reserva_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk1">cliente_id (FK)</TD></TR><TR><TD ALIGN="LEFT" PORT="fk2">tipo_id (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT">fecha_solicitud</TD></TR><TR><TD ALIGN="LEFT">estado</TD></TR><TR><TD ALIGN="LEFT">fecha_resolucion</TD></TR></TABLE>>];
+  contrato [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>contrato</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>contrato_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk1">reserva_id (FK, UNIQUE)</TD></TR><TR><TD ALIGN="LEFT" PORT="fk2">unidad_id (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT">fecha_inicio</TD></TR><TR><TD ALIGN="LEFT">fecha_fin</TD></TR><TR><TD ALIGN="LEFT">motivo_baja</TD></TR><TR><TD ALIGN="LEFT">precio_mes</TD></TR></TABLE>>];
+  pago [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>pago</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>pago_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk">contrato_id (FK)</TD></TR><TR><TD ALIGN="LEFT">mes</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>UNIQUE (contrato_id, mes)</I></TD></TR>
+    <TR><TD ALIGN="LEFT">importe</TD></TR><TR><TD ALIGN="LEFT">fecha_emision</TD></TR><TR><TD ALIGN="LEFT">fecha_cobro</TD></TR><TR><TD ALIGN="LEFT">estado</TD></TR></TABLE>>];
+  codigo_acceso [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>codigo_acceso</B></TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="pk"><U>codigo_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk">contrato_id (FK)</TD></TR><TR><TD ALIGN="LEFT">codigo (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT">valido_desde</TD></TR><TR><TD ALIGN="LEFT">valido_hasta</TD></TR></TABLE>>];
+  acceso [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#F2F2F2"><B>acceso</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>acceso_id</U> (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT" PORT="fk1">unidad_id (FK)</TD></TR><TR><TD ALIGN="LEFT" PORT="fk2">codigo_id (FK, puede ser nula)</TD></TR>
+    <TR><TD ALIGN="LEFT">instante</TD></TR><TR><TD ALIGN="LEFT">resultado</TD></TR></TABLE>>];
+
+  // Cada flecha va de la tabla referenciada (lado 1) a la que tiene la FK (lado muchos)
+  tipo_unidad:pk -> unidad:fk;
+  tipo_unidad:pk -> reserva:fk2;
+  cliente:pk -> reserva:fk1;
+  reserva:pk -> contrato:fk1 [arrowhead=tee];
+  unidad:pk -> contrato:fk2;
+  contrato:pk -> pago:fk;
+  contrato:pk -> codigo_acceso:fk;
+  unidad:pk -> acceso:fk1;
+  codigo_acceso:pk -> acceso:fk2;
+}
