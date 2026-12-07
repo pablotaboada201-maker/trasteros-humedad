@@ -102,7 +102,7 @@ def generar(salida: Path, escala: float, semilla: int) -> dict:
     for i in range(1, n_unidades + 1):
         nombre_tipo = rnd.choices([t[0] for t in TIPOS], [t[3] for t in TIPOS])[0]
         planta = rnd.choices([-1, 0, 1], [25, 45, 30])[0]
-        # Unidades «húmedas»: sobre todo en el sótano y en el pasillo que da a la fachada norte.
+        # Unidades «húmedas»: un 30 % de las del sótano y un 5 % de las demás plantas (filtraciones).
         humeda = rnd.random() < (0.30 if planta == -1 else 0.05)
         unidades.append({
             "unidad_id": f"U{i:03d}", "tipo_id": tipo_por_nombre[nombre_tipo][0], "tipo": nombre_tipo,
